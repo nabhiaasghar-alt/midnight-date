@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a3d">
+  <meta name="description" content="A little Cinderella-inspired midnight date invitation for Stefan.">
+  <title>One Midnight Date | Stefan &amp; Nabiha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--night:#101a3d;--ice:#f8fbff;--ink:#263653;--muted:#71809e;--accent:#91b7ed;--deep:#263c70}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--ice);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 50% -10%,#344b83 0,transparent 42%),radial-gradient(ellipse at 10% 40%,#1c2d5c 0,transparent 42%),linear-gradient(145deg,#0b1230,#17244c 55%,#0d1735);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 72% 12%,#dceaff 99%,transparent),radial-gradient(1px 1px at 88% 54%,#fff 99%,transparent),radial-gradient(1px 1px at 31% 77%,#dceaff 99%,transparent),radial-gradient(1.5px 1.5px at 55% 88%,#fff 99%,transparent);background-size:310px 280px;z-index:0}
+    .moon{position:fixed;top:24px;right:7vw;font-size:42px;opacity:.65;filter:drop-shadow(0 0 18px #dceaff);pointer-events:none}
+    .wrap{position:relative;z-index:1;max-width:880px;margin:auto;padding:30px 16px 70px}
+    .panel{position:relative;text-align:center;margin:18px auto;padding:clamp(25px,5vw,54px);border-radius:28px;background:linear-gradient(145deg,rgba(239,247,255,.98),rgba(213,230,251,.97));color:var(--ink);border:1px solid #e5efff;box-shadow:0 25px 80px #03091e80,inset 0 0 0 7px #ffffff70;overflow:hidden}
+    .panel:before{content:"";position:absolute;inset:12px;border:1px solid #a9c1e3;border-radius:19px;pointer-events:none}
+    .panel>*{position:relative}
+    .hidden{display:none!important}
+    .eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:10px;font-weight:700;color:#667da4}
+    h1,h2,.serif,.letter{font-family:"Cormorant Garamond",Georgia,serif}
+    h1{font-size:clamp(45px,9vw,78px);line-height:.9;color:#1b2c59;margin:15px 0}
+    h2{font-size:clamp(32px,6vw,47px);line-height:1;color:#1b2c59;margin:14px 0}
+    p{font-size:15px;line-height:1.75}
+    .serif{font-size:24px;line-height:1.35}
+    .rule{height:1px;width:115px;margin:23px auto;background:linear-gradient(90deg,transparent,#8ca9d4,transparent)}
+    .hero-art{font-size:clamp(72px,15vw,125px);line-height:1.2;margin:15px 0;filter:drop-shadow(0 10px 14px #829bc955);animation:float 3.8s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-8px)}}
+    button{font:700 14px "DM Sans",sans-serif;border-radius:999px;padding:14px 22px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+    button:hover{transform:translateY(-3px)}
+    button:focus-visible,input:focus-visible{outline:3px solid #547bb8;outline-offset:4px}
+    button:disabled{cursor:default;opacity:.55}
+    .primary{border:1px solid #405b8c;background:linear-gradient(135deg,#263d70,#172957);color:#fff;box-shadow:0 8px 22px #1c315b40}
+    .soft{border:1px solid #9db5d8;background:#f8fbff;color:#29416d}
+    .footer{font-size:11px;color:#7788a7;margin-top:25px}
+    .decree,.surprise{background:#f8fbff;border:1px dashed #9eb5d8;border-radius:17px;padding:18px;margin:22px 0;text-align:left}
+    .items{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;text-align:left}
+    .item{background:#f8fbff;border:1px solid #c7d8ef;border-radius:16px;padding:16px;min-height:108px}
+    .item strong{display:block;color:#263e6c;margin:6px 0}
+    .item span{font-size:13px;line-height:1.55;color:#647694}
+    .emoji{font-size:25px}
+    .hunt-grid,.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:620px;margin:28px auto 18px}
+    .mystery,.choice{min-height:145px;border-radius:20px;border:1px solid #91acd3;background:linear-gradient(145deg,#fff,#d9e9ff);color:#263e6c;box-shadow:0 10px 20px #5b77a522;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:15px}
+    .mystery .boxicon,.choice .boxicon{font-size:42px}
+    .mystery small,.choice small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7285a5}
+    .mystery.correct,.choice.selected{border:2px solid #6f94c8;background:linear-gradient(145deg,#fff,#c7e0ff);box-shadow:0 0 0 4px #9fc2f555,0 0 30px #8ab6f5aa}
+    .mystery.wrong{animation:wiggle .35s ease}
+    @keyframes wiggle{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    .hint{font-size:13px;color:#6e7f9e;min-height:24px}
+    .checklist{display:grid;gap:10px;text-align:left;margin:22px auto;max-width:580px}
+    .check{display:flex;gap:12px;align-items:center;padding:14px 15px;background:#f8fbff;border:1px solid #c7d8ef;border-radius:13px;cursor:pointer;color:#304466}
+    .check input{accent-color:#405f91;width:18px;height:18px}
+    .check.done span{text-decoration:line-through;color:#8493aa}
+    .progress{height:9px;background:#d3e0f1;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+    .progress div{height:100%;width:0;background:linear-gradient(90deg,#769bd0,#344e82);transition:width .3s}
+    .count,.tiny-note{font-size:12px;color:#6e7f9e}
+    .letter{font-size:clamp(23px,4vw,30px);line-height:1.45;color:#344c78}
+    .spark{position:fixed;pointer-events:none;z-index:5;font-size:22px;animation:fall 2.8s linear forwards;text-shadow:0 0 12px #fff}
+    @keyframes fall{to{transform:translateY(110vh) rotate(520deg);opacity:0}}
+    .choice-note{min-height:25px;font-weight:700;color:#526d9a}
+    @media(max-width:560px){.items{grid-template-columns:1fr}.hunt-grid,.choice-grid{gap:8px}.mystery,.choice{min-height:125px;padding:8px}.mystery .boxicon,.choice .boxicon{font-size:35px}.panel{padding:28px 20px}.moon{top:12px;right:15px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="moon" aria-hidden="true">☾</div>
+  <main class="wrap">
+    <section class="panel" id="arrival">
+      <div class="eyebrow">A rather important invitation · delivered at twilight</div>
+      <div class="hero-art" aria-hidden="true">🏰✨</div>
+      <div class="eyebrow">From the girl who has a little crush on you</div>
+      <h1>Stefan,<br>your date awaits.</h1>
+      <p class="serif">One enchanted evening. One very handsome prince. And a certain girl who has been looking forward to having you all to herself.</p>
+      <div class="rule"></div>
+      <p>You are hereby invited to Cinderella's Midnight Ball by the girl who would much rather kiss you than give you a royal lecture. Before you see what she has planned, there is just one tiny challenge…</p>
+      <button class="primary" id="begin">Obviously, I'm coming. Show me! 💙</button>
+      <div class="footer">Warning: accepting this invitation may result in flirting, laughter and an unreasonable number of kisses.</div>
+    </section>
+
+    <section class="panel hidden" id="confirm">
+      <div class="eyebrow">Before you enter · one tiny formality</div><div class="hero-art" aria-hidden="true">💌💙</div>
+      <h2 id="confirmTitle">Wait… you said yes?</h2>
+      <p class="serif" id="confirmCopy">I just need to make sure you understand what you are agreeing to.</p>
+      <p id="confirmSub">Possible side effects include excessive flirting, terrible jokes, and being adored by me.</p>
+      <button class="primary" id="confirmYes">YES, obviously 💙</button>
+      <div class="footer">There is no wrong answer. Although there is only one button.</div>
+    </section>
+
+    <section class="panel hidden" id="hunt">
+      <div class="eyebrow">A tiny test · for a very handsome prince</div><div class="hero-art" aria-hidden="true">🪄</div>
+      <h2>The Glass Slipper Hunt</h2>
+      <p class="serif">Somewhere inside one of these three enchanted boxes is Cinderella's missing glass slipper. Find it and you may claim a kiss from the girl who invited you.</p>
+      <p>The other two? The palace mice have been up to absolutely no good.</p>
+      <div class="hunt-grid" aria-label="Choose an enchanted box">
+        <button class="mystery" data-choice="0"><span class="boxicon">🎁</span><small>Mystery box I</small></button>
+        <button class="mystery" data-choice="1"><span class="boxicon">🎁</span><small>Mystery box II</small></button>
+        <button class="mystery" data-choice="2"><span class="boxicon">🎁</span><small>Mystery box III</small></button>
+      </div>
+      <div class="hint" id="huntHint" aria-live="polite">Choose wisely, handsome. Your date (and your potential kiss) is depending on you…</div>
+      <button class="primary hidden" id="unlock">The slipper is found! Continue →</button>
+      <div class="footer">If you find a mouse, you may blame it. You may also look cute while doing so.</div>
+    </section>
+
+    <section class="panel hidden" id="brief">
+      <div class="eyebrow">A little note from Nabiha</div><div class="hero-art" aria-hidden="true">🪄💫</div>
+      <h2>Your midnight date mission</h2>
+      <p class="serif">Six tiny things between you and a very lovely evening with me.</p>
+      <div class="decree"><strong>📜 ROYAL NOTICE</strong><br>This is not an exam, a job interview or an IKEA assembly challenge. It is a date with your favourite girl. Please try to look excited. (I know you are.)</div>
+      <div class="items">
+        <div class="item"><div class="emoji">💙</div><strong>1. Your beautiful presence</strong><span>Non-negotiable. The guest of honour is, rather inconveniently, the best part of the plan.</span></div>
+        <div class="item"><div class="emoji">📱</div><strong>2. Your iPad</strong><span>Required for the highly sophisticated artistic proceedings. Please ensure it is charged. We are not animals.</span></div>
+        <div class="item"><div class="emoji">🧥</div><strong>3. The royal dress code</strong><span>Wear whatever you put on your body. It will be fantastic. Official theme: hoodie and socks.</span></div>
+        <div class="item"><div class="emoji">🕯️</div><strong>4. One candle</strong><span>Absolutely essential. Romance, ambience, and mild fire safety awareness.</span></div>
+        <div class="item"><div class="emoji">🛋️</div><strong>5. The ideal location</strong><span>Your couch. A warm blanket. Maximum cosiness. The royal court discourages sitting like a Victorian aristocrat.</span></div>
+        <div class="item"><div class="emoji">🎨</div><strong>6. Artistic courage</strong><span>We shall colour together. Artistic talent is optional; questionable colour choices are encouraged.</span></div>
+      </div>
+      <button class="primary" id="toChoices">Choose our date vibe →</button>
+    </section>
+
+    <section class="panel hidden" id="choices">
+      <div class="eyebrow">A very important royal decision</div><div class="hero-art" aria-hidden="true">🎨✨</div>
+      <h2>Pick our date vibe</h2>
+      <p class="serif">What should we do together, handsome? Pick your favourite and I'll know what you're in the mood for.</p>
+      <div class="choice-grid" role="group" aria-label="Pick a date activity">
+        <button class="choice" data-vibe="Colouring together"><span class="boxicon">🎨</span><strong>Artsy time</strong><small>Make a masterpiece</small></button>
+        <button class="choice" data-vibe="Cosy movie night"><span class="boxicon">🎬</span><strong>Cosy movie</strong><small>Blanket required</small></button>
+        <button class="choice" data-vibe="A game together"><span class="boxicon">🎮</span><strong>Game time</strong><small>Winner gets a kiss</small></button>
+      </div>
+      <p class="choice-note" id="choiceNote" aria-live="polite">Tap a card to make your choice.</p>
+      <button class="soft hidden" id="shareChoice">Copy my choice to send Nabiha 💌</button>
+      <p class="tiny-note">Your choice stays on this device. Copy it if you'd like to send it to me.</p>
+      <button class="primary" id="toChecklist">On to the preparations →</button>
+    </section>
+
+    <section class="panel hidden" id="checklistPanel">
+      <div class="eyebrow">The boyfriend-approved preparation list</div><div class="hero-art" aria-hidden="true">🕰️</div>
+      <h2>Before the clock strikes twelve…</h2>
+      <p>Get yourself ready for our little date, handsome. I will be very impressed by your hoodie-and-socks aesthetic.</p>
+      <div class="progress" role="progressbar" aria-label="Preparations complete" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="bar"></div></div>
+      <div class="count" id="count" aria-live="polite">0 of 6 preparations complete</div>
+      <div class="checklist" id="checks">
+        <label class="check"><input type="checkbox"><span>My charming self (the most important item)</span></label>
+        <label class="check"><input type="checkbox"><span>iPad charged and ready for artistic greatness</span></label>
+        <label class="check"><input type="checkbox"><span>Hoodie acquired. Socks accounted for.</span></label>
+        <label class="check"><input type="checkbox"><span>A candle located and ready for our little ceremony</span></label>
+        <label class="check"><input type="checkbox"><span>Couch secured. Warm blanket deployed.</span></label>
+        <label class="check"><input type="checkbox"><span>Prepared to create a masterpiece (or beautiful disaster)</span></label>
+      </div>
+      <p id="checkMessage" class="hint" aria-live="polite">Your girl is waiting for the preparations to be complete…</p>
+      <button class="primary" id="ready" disabled>I'm ready for my date with you! 💙</button>
+    </section>
+
+    <section class="panel hidden" id="surprisePanel">
+      <div class="hero-art" aria-hidden="true">💌</div><div class="eyebrow">A little secret · from your girl, Nabiha</div>
+      <h2>There is more, of course…</h2>
+      <p>I have a feeling you think this is the end of the surprises. Adorable. You have no idea.</p>
+      <div class="surprise">
+        <p class="serif" style="margin:0">A few beautiful surprises await you during our date.</p>
+        <p>The rest is a surprise. The palace mice have been sworn to secrecy, although one of them is a terrible gossip.</p>
+        <button class="soft" id="peek">Try getting a hint out of the mice 👀</button>
+        <p id="guardReply" class="hidden" style="font-weight:700;color:#526d9a" aria-live="polite">The mice say: “We know nothing. We saw nothing. Also, she has been smiling at your pictures.” 🐭</p>
+      </div>
+      <button class="primary" id="finalMessage">Open the message I actually want you to read 💌</button>
+    </section>
+
+    <section class="panel hidden" id="finalPanel">
+      <div class="hero-art" aria-hidden="true">👑🩵</div><div class="eyebrow">The part where I stop being dramatic for a second</div>
+      <h2>One last thing, my love.</h2><div class="rule"></div>
+      <p class="letter">Thank you for saying yes. I am genuinely looking forward to this little date with you. I cannot wait to sit together, light our candle, get cosy under a blanket, make questionable artistic decisions, laugh at each other's masterpieces, and have a lovely bit of time that is just ours.</p>
+      <p class="letter">No grand arrangements required. Just you, me, a candle, a blanket, questionable art, and a little bit of magic across the miles. I cannot wait to have you to myself. ❤️</p>
+      <div class="hero-art" style="font-size:65px" aria-hidden="true">✨🥿✨</div>
+      <p><strong>A very serious instruction from your girlfriend:</strong><br>You are expected to show up, let me flirt with you, accept at least one kiss, and have the loveliest time with me.</p>
+      <div class="footer">The carriage may turn into a pumpkin at midnight. My crush on you is unfortunately not subject to a curfew. All my love, Nabiha. 💙</div>
+    </section>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const panels = ["arrival", "confirm", "hunt", "brief", "choices", "checklistPanel", "surprisePanel", "finalPanel"];
+    function show(id) {
+      panels.forEach((panel) => $("#" + panel).classList.add("hidden"));
+      $("#" + id).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function confetti() {
+      const bits = ["✦", "✨", "❄", "♥", "✧", "💙"];
+      for (let i = 0; i < 48; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "spark";
+        piece.textContent = bits[i % bits.length];
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = "-30px";
+        piece.style.animationDelay = Math.random() * 0.8 + "s";
+        document.body.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 3400);
+      }
+    }
+    $("#begin").addEventListener("click", () => show("confirm"));
+    const confirmations = [
+      ["Are you absolutely sure?", "Like, really sure? Because I am quite delightful.", "YES, I am sure 😌"],
+      ["You are aware this means spending time with a very pretty girl?", "There may be smiling. There may be blushing. You have been warned.", "Obviously, continue 💙"],
+      ["Final chance to reconsider…", "Just kidding. I really, really want you there.", "I would not miss it 💋"],
+      ["OH. YOU REALLY DO WANT TO COME.", "Well then, my handsome prince… your girl is waiting.", "TAKE ME TO MY GIRL! ✨"]
+    ];
+    let confirmationStep = 0;
+    let confirmationComplete = false;
+    $("#confirmYes").addEventListener("click", () => {
+      if (confirmationComplete) {
+        show("hunt");
+        return;
+      }
+      confirmationStep += 1;
+      if (confirmationStep < confirmations.length) {
+        $("#confirmTitle").textContent = confirmations[confirmationStep][0];
+        $("#confirmCopy").textContent = confirmations[confirmationStep][1];
+        $("#confirmYes").textContent = confirmations[confirmationStep][2];
+      } else {
+        confirmationComplete = true;
+        confetti();
+        $("#confirmTitle").textContent = "HE SAID YES. FOUR TIMES. 😭💙";
+        $("#confirmCopy").textContent = "The palace is celebrating, the stars are sparkling, and your girl is very, very happy.";
+        $("#confirmSub").textContent = "Your carriage awaits, Prince Stefan. Let us find that glass slipper.";
+        $("#confirmYes").textContent = "LET THE FAIRYTALE BEGIN →";
+      }
+    });
+    const slipper = Math.floor(Math.random() * 3);
+    let found = false;
+    document.querySelectorAll(".mystery").forEach((button, index) => {
+      button.addEventListener("click", () => {
+        if (found || button.disabled) return;
+        if (index === slipper) {
+          found = true;
+          button.classList.add("correct");
+          button.innerHTML = "<span class=\"boxicon\">🥿</span><small>Cinderella's slipper!</small>";
+          document.querySelectorAll(".mystery").forEach((other, otherIndex) => {
+            if (otherIndex !== index) {
+              other.disabled = true;
+              other.innerHTML = "<span class=\"boxicon\">🐭</span><small>Cheeky palace mouse</small>";
+            }
+          });
+          $("#huntHint").textContent = "THE GLASS SLIPPER! The palace bells are ringing. You found it, Prince Stefan!";
+          $("#unlock").classList.remove("hidden");
+          confetti();
+        } else {
+          button.classList.add("wrong");
+          button.innerHTML = "<span class=\"boxicon\">🐭</span><small>A palace mouse!</small>";
+          button.disabled = true;
+          $("#huntHint").textContent = "Squeak! A palace mouse. Two boxes remain…";
+        }
+      });
+    });
+    $("#unlock").addEventListener("click", () => {
+      $("#unlock").textContent = "Kiss claimed. Now, about that date… 💋";
+      window.setTimeout(() => show("brief"), 650);
+    });
+    $("#toChoices").addEventListener("click", () => show("choices"));
+    $("#toChecklist").addEventListener("click", () => show("checklistPanel"));
+    let selectedVibe = "";
+    document.querySelectorAll(".choice").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedVibe = button.dataset.vibe;
+        document.querySelectorAll(".choice").forEach((choice) => choice.classList.toggle("selected", choice === button));
+        $("#choiceNote").textContent = "Excellent choice: " + selectedVibe + " 💙";
+        $("#shareChoice").classList.remove("hidden");
+        confetti();
+      });
+    });
+    $("#shareChoice").addEventListener("click", async () => {
+      const message = "Prince Stefan's date choice: " + selectedVibe + " 💙";
+      try {
+        await navigator.clipboard.writeText(message);
+        $("#choiceNote").textContent = "Copied! Paste your choice into a message to Nabiha 💌";
+      } catch {
+        $("#choiceNote").textContent = "Your choice is " + selectedVibe + " — send Nabiha a message to let her know 💌";
+      }
+    });
+    const checkboxes = [...document.querySelectorAll("#checks input")];
+    function updateChecklist() {
+      const complete = checkboxes.filter((box) => box.checked).length;
+      $("#bar").style.width = (complete / checkboxes.length * 100) + "%";
+      $(".progress").setAttribute("aria-valuenow", String(complete));
+      $("#count").textContent = complete + " of " + checkboxes.length + " preparations complete";
+      $("#ready").disabled = complete !== checkboxes.length;
+      $("#checkMessage").textContent = complete === checkboxes.length
+        ? "Look at you being all prepared. Ten points for being handsome and organised. The carriage is ready. 🥹"
+        : "Your girl is waiting for the preparations to be complete…";
+      checkboxes.forEach((box) => box.closest(".check").classList.toggle("done", box.checked));
+    }
+    checkboxes.forEach((box) => box.addEventListener("change", updateChecklist));
+    $("#ready").addEventListener("click", () => {
+      show("surprisePanel");
+      confetti();
+    });
+    $("#peek").addEventListener("click", () => {
+      $("#guardReply").classList.remove("hidden");
+      $("#peek").textContent = "The mice have filed a formal complaint 😂";
+      $("#peek").disabled = true;
+    });
+    $("#finalMessage").addEventListener("click", () => {
+      show("finalPanel");
+      confetti();
+    });
+  </script>
+</body>
+</html>
